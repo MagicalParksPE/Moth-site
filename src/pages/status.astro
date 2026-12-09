@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import s from '../data/status.json';
+const L:Record<string,string>={done:'reported done',progress:'in progress',planned:'planned'};
+---
+<Base title="Status" description="Honest, sourced project status for Moth.">
+<h1>Status</h1>
+<p class="lede">Moth is a pre-alpha scaffold. This page mirrors the project's own roadmap and says plainly what is still pending on-device.</p>
+{s.milestones.map(m=><div class="row"><b>{m.id}</b><span>{m.goal}</span><span class={'chip '+m.state}>{L[m.state]}</span><span class="n">{m.note}</span></div>)}
+<p class="note">Source: <a href={s.source}>docs/roadmap.md</a>, checked {s.verified}. Nothing here is a release, a compatibility promise or a download.</p>
+</Base>

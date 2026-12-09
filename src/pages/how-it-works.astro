@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="How it works" description="How Moth attaches to the Phoenix bridge.">
+<h1>How it works</h1>
+<p class="lede">Phoenix isn't a Rust-UI client on iOS. It's a Rust core plus a React Native renderer, talking over a typed, serialized bridge.</p>
+<h2>The bridge</h2>
+<p>The bridge is two vtable slots in <code>PhoenixFatClient</code>: <code>dispatch</code> (host to guest) and <code>call</code> (guest to host). A frame starting with four zero bytes is a UI-op batch; anything else is a host call. Moth swaps both slots and runs every frame through a sink chain that can pass, replace or drop it.</p>
+<h2>Plugins</h2>
+<p>Plugins are TypeScript bundled to JavaScript and run on their own sandboxed QuickJS thread. Capabilities come only from the manifest's <code>grants</code>, never from the plugin's own code.</p>
+<pre>gateway  stores  rewrite  messages  discord-read  discord-write
+http  ui  storage  commands  appearance</pre>
+<p class="note">Treat the manifest as the permission prompt. A <code>Documents/moth-plugins-off.txt</code> file disables all plugins.</p>
+<h2>Themes</h2>
+<p>Mobile Phoenix has no stylesheet, so a theme is colour value substitution: <code>from = to</code> ARGB remaps applied as UI crosses the bridge. Mapping friendly token names is a later step.</p>
+<h2>Moth by layer</h2>
+<pre>moth-loader    libmoth.dylib, boots the runtime
+moth-sigscan   find vtable slots by signature
+moth-bridge    swap slots, run the sink chain
+moth-host      discover per-build call/event numbers
+moth-api       capability-scoped plugin surface
+moth-runtime   QuickJS host, enforces grants
+moth-ui        draw native settings/plugin UI
+moth-themes    colour and font overrides
+moth-settings  in-client plugin/theme manager</pre>
+</Base>
