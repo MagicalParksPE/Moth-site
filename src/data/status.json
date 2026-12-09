@@ -1,0 +1,9 @@
+{"verified":"2026-12-09","source":"https://github.com/MagicalParksPE/Moth/blob/main/docs/roadmap.md","milestones":[
+{"id":"M0","goal":"Tooling & clean base","state":"done","note":"Scaffold done."},
+{"id":"M1","goal":"Injection","state":"progress","note":"Patcher core done and tested; on-device run pending."},
+{"id":"M2","goal":"See the bridge","state":"progress","note":"Locator wired; on-device swap pending."},
+{"id":"M3","goal":"Host map","state":"planned","note":"Host table ready; discovery pending."},
+{"id":"M4","goal":"First real effect","state":"planned","note":"Bridge sink chain ready."},
+{"id":"M5","goal":"Native settings UI","state":"progress","note":"Tint, read-only surface and live toggle done; native section in recon."},
+{"id":"M6","goal":"Plugin runtime + API","state":"done","note":"Roadmap reports the QuickJS runtime applying rewrites on-device."},
+{"id":"M7","goal":"Themes, catalog, delivery","state":"done","note":"Roadmap lists IPA delivery, disk plugins, SDK, themes and catalog backend as done."}]}
